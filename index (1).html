@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>She Speaks — A Safe Space for Every Woman</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #FDF6F0;
+    --warm-white: #FFFAF7;
+    --petal: #FAE8E8;
+    --blush: #F2C4C4;
+    --rose: #D4848A;
+    --deep-rose: #B56068;
+    --text: #3D2B2B;
+    --soft-text: #7A5C5C;
+    --muted: #B89090;
+    --gold: #C9975A;
+    --gold-light: #F0D9C0;
+    --sage: #8FAF8F;
+    --radius: 16px;
+    --shadow: 0 2px 12px rgba(180,120,120,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+  }
+
+  #app {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    background: var(--cream);
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--blush);
+    padding: 14px 20px 10px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--text); }
+  .logo span { color: var(--rose); }
+  .header-right { display: flex; align-items: center; gap: 10px; }
+  .avatar-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--petal); border: 2px solid var(--blush);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; cursor: pointer; border: none;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    display: flex;
+    gap: 6px;
+    padding: 10px 16px;
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--blush);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    padding: 7px 16px;
+    border-radius: 20px;
+    border: none;
+    background: transparent;
+    color: var(--soft-text);
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+    font-weight: 400;
+    transition: all 0.2s;
+  }
+  .nav-btn.active {
+    background: var(--rose);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* ── CONTENT ── */
+  .content {
+    padding: 16px 16px 100px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--warm-white);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--petal);
+  }
+
+  /* ── MOOD ── */
+  .mood-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .mood-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 4px;
+    border-radius: 12px;
+    border: 2px solid var(--blush);
+    background: var(--warm-white);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .mood-btn.selected { border-color: var(--rose); background: var(--petal); }
+  .mood-btn .emoji { font-size: 20px; }
+  .mood-btn .label { font-size: 9px; color: var(--muted); }
+  .mood-response {
+    text-align: center;
+    font-size: 13px;
+    color: var(--soft-text);
+    font-style: italic;
+    padding: 8px;
+    display: none;
+  }
+  .mood-response.visible { display: block; }
+
+  /* ── VENT BANNER ── */
+  .vent-banner {
+    background: linear-gradient(135deg, var(--blush) 0%, var(--gold-light) 100%);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+    text-align: left;
+    display: block;
+  }
+  .vent-banner h3 { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--text); margin-bottom: 4px; }
+  .vent-banner p { font-size: 12px; color: var(--soft-text); }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  /* ── POST CARD ── */
+  .post-header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .post-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--petal);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .post-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .post-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .community-tag {
+    margin-left: auto;
+    font-size: 10px;
+    background: var(--petal);
+    color: var(--rose);
+    border-radius: 10px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .post-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .post-actions { display: flex; gap: 14px; align-items: center; }
+  .action-btn {
+    display: flex; align-items: center; gap: 5px;
+    border: none; background: none;
+    color: var(--muted); font-size: 13px;
+    cursor: pointer; font-family: 'Inter', sans-serif;
+    padding: 0; transition: color 0.2s;
+  }
+  .action-btn.hearted { color: var(--rose); }
+  .action-btn.ml-auto { margin-left: auto; }
+
+  /* ── COMMUNITY GRID ── */
+  .comm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .comm-card {
+    border-radius: 14px;
+    padding: 14px 12px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .comm-card.active { border-color: var(--rose); }
+  .comm-icon { font-size: 22px; margin-bottom: 6px; }
+  .comm-name { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.2; margin-bottom: 3px; }
+  .comm-members { font-size: 11px; color: var(--muted); }
+
+  /* ── JOURNAL ── */
+  .journal-prompt {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  textarea {
+    width: 100%;
+    min-height: 130px;
+    border-radius: 12px;
+    border: 1.5px solid var(--blush);
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: 'Playfair Display', serif;
+    color: var(--text);
+    background: var(--cream);
+    resize: none;
+    outline: none;
+    line-height: 1.6;
+  }
+  textarea:focus { border-color: var(--rose); }
+
+  /* ── CHAT ── */
+  .chat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 300px;
+    max-height: 380px;
+    overflow-y: auto;
+    margin-bottom: 14px;
+    padding: 4px 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--blush) transparent;
+  }
+  .chat-msg {
+    max-width: 82%;
+    padding: 11px 14px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .chat-msg.ai {
+    background: var(--petal);
+    color: var(--text);
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+    font-family: 'Playfair Display', serif;
+  }
+  .chat-msg.user {
+    background: var(--rose);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+    align-self: flex-end;
+    font-family: 'Inter', sans-serif;
+  }
+  .chat-input-row { display: flex; gap: 8px; }
+  .chat-input {
+    flex: 1;
+    border: 1.5px solid var(--blush);
+    border-radius: 24px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    background: var(--warm-white);
+    color: var(--text);
+    outline: none;
+    min-height: 44px;
+    resize: none;
+  }
+  .chat-input:focus { border-color: var(--rose); }
+  .send-btn {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--rose);
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .send-btn:hover { background: var(--deep-rose); }
+  .send-btn:disabled { background: var(--blush); cursor: not-allowed; }
+  .typing-indicator {
+    display: flex; gap: 4px; align-items: center;
+    padding: 12px 14px;
+    background: var(--petal);
+    border-radius: 16px;
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+    width: fit-content;
+  }
+  .typing-dot {
+    width: 7px; height: 7px;
+    background: var(--rose);
+    border-radius: 50%;
+    animation: bounce 1.2s infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-5px); }
+  }
+
+  /* ── PREMIUM ── */
+  .premium-card {
+    background: linear-gradient(135deg, #3D2B2B 0%, #6B3A3A 100%);
+    border-radius: 20px;
+    padding: 24px 20px;
+    margin-bottom: 16px;
+    color: #fff;
+  }
+  .premium-title { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 6px; }
+  .premium-sub { font-size: 13px; color: var(--gold-light); margin-bottom: 20px; line-height: 1.5; }
+  .feature-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .feature-icon { font-size: 18px; margin-top: 1px; }
+  .feature-title { font-size: 13px; color: #fff; font-weight: 600; }
+  .feature-sub { font-size: 11px; color: var(--gold-light); margin-top: 1px; }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(135deg, var(--rose) 0%, var(--gold) 100%);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-gold {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(135deg, var(--gold) 0%, #E8B87A 100%);
+    color: #3D2B2B;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    margin-top: 8px;
+  }
+  .btn-ghost {
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1.5px solid var(--blush);
+    background: transparent;
+    color: var(--muted);
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    margin-top: 8px;
+  }
+  .btn-small {
+    padding: 9px 18px;
+    border-radius: 10px;
+    border: none;
+    background: var(--rose);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* ── MODAL / SHEET ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(60,30,30,0.45);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal-sheet {
+    background: var(--warm-white);
+    border-radius: 24px 24px 0 0;
+    padding: 24px 20px 40px;
+    width: 100%;
+    max-width: 430px;
+    transform: translateY(40px);
+    transition: transform 0.25s;
+  }
+  .modal-overlay.open .modal-sheet { transform: translateY(0); }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--text); margin-bottom: 4px; }
+  .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+
+  /* ── TOGGLE ── */
+  .toggle-row { display: flex; align-items: center; gap: 10px; margin: 12px 0; }
+  .toggle {
+    width: 42px; height: 24px; border-radius: 12px;
+    background: var(--blush);
+    position: relative; cursor: pointer; border: none;
+    transition: background 0.2s; flex-shrink: 0;
+  }
+  .toggle.on { background: var(--rose); }
+  .toggle-dot {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #fff;
+    position: absolute; top: 3px; left: 3px;
+    transition: left 0.2s;
+  }
+  .toggle.on .toggle-dot { left: 21px; }
+  .toggle-label { font-size: 13px; color: var(--soft-text); }
+
+  /* ── FREE TAG ── */
+  .free-tag {
+    display: inline-block;
+    background: var(--petal);
+    color: var(--rose);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  /* ── BOTTOM NAV ── */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    background: var(--warm-white);
+    border-top: 1px solid var(--blush);
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0 18px;
+    z-index: 50;
+  }
+  .bottom-item {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    cursor: pointer; border: none; background: none;
+    color: var(--muted); font-family: 'Inter', sans-serif;
+    transition: color 0.2s;
+  }
+  .bottom-item.active { color: var(--rose); }
+  .bottom-item .b-icon { font-size: 20px; }
+  .bottom-item .b-label { font-size: 10px; }
+
+  /* ── AUTH ── */
+  .auth-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+    background: linear-gradient(160deg, var(--petal) 0%, var(--cream) 50%, var(--gold-light) 100%);
+  }
+  .auth-logo { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--text); margin-bottom: 8px; text-align: center; }
+  .auth-logo span { color: var(--rose); }
+  .auth-tagline { font-size: 14px; color: var(--soft-text); text-align: center; margin-bottom: 40px; line-height: 1.5; }
+  .auth-card { background: var(--warm-white); border-radius: 20px; padding: 28px 24px; width: 100%; box-shadow: var(--shadow); }
+  .auth-title { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 4px; }
+  .auth-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+  .input-field {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--blush);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    outline: none;
+    margin-bottom: 10px;
+  }
+  .input-field:focus { border-color: var(--rose); }
+  .auth-switch { text-align: center; font-size: 13px; color: var(--muted); margin-top: 16px; }
+  .auth-switch a { color: var(--rose); cursor: pointer; font-weight: 600; }
+  .divider { text-align: center; color: var(--muted); font-size: 12px; margin: 14px 0; position: relative; }
+  .divider::before, .divider::after {
+    content: ''; position: absolute; top: 50%; width: 40%; height: 1px; background: var(--blush);
+  }
+  .divider::before { left: 0; }
+  .divider::after { right: 0; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
+    background: var(--text); color: #fff;
+    padding: 10px 20px; border-radius: 20px;
+    font-size: 13px; font-family: 'Inter', sans-serif;
+    opacity: 0; transition: opacity 0.3s; z-index: 300;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+
+  /* ── UTILS ── */
+  .mt-4 { margin-top: 16px; }
+  .mb-4 { margin-bottom: 16px; }
+  .text-muted { color: var(--muted); font-size: 13px; }
+  .text-center { text-align: center; }
+  .saved-msg { font-size: 12px; color: var(--gold); margin-left: 10px; }
+
+  @media (max-width: 430px) {
+    .auth-logo { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+// ──────────────────────────────────────────────
+//  STATE
+// ──────────────────────────────────────────────
+const ANTHROPIC_API_KEY = 'YOUR_ANTHROPIC_API_KEY_HERE'; // Replace before going live
+
+const state = {
+  view: 'auth',       // auth | app
+  authMode: 'login',  // login | signup
+  user: null,
+  tab: 'home',
+  moodSelected: null,
+  ventOpen: false,
+  ventText: '',
+  ventAnon: true,
+  posts: [
+    { id: 1, anon: true, name: 'Anonymous Lily', avatar: '🌷', community: 'Anxiety', time: '3 min ago', text: "I've been spiraling all week about something that probably won't even happen. I just need someone to tell me I'm not alone in this.", hearts: 47, replies: 12, hearted: false },
+    { id: 2, anon: false, name: 'Maria R.', avatar: '🌻', community: 'Mom Life', time: '18 min ago', text: "Being a mom is the hardest thing I've ever done. Some days I love it so deeply it hurts, and other days I just cry in the bathroom for 5 minutes before going back out there. Anyone else?", hearts: 93, replies: 31, hearted: true },
+    { id: 3, anon: true, name: 'Anonymous Rose', avatar: '🥀', community: 'Heartbreak', time: '1 hr ago', text: "It's been 6 months and I still check his Instagram. I know I need to stop. I just don't know how to stop missing someone who wasn't even good for me.", hearts: 128, replies: 44, hearted: false },
+    { id: 4, anon: false, name: 'Daniela M.', avatar: '🌸', community: 'Work Stress', time: '2 hrs ago', text: "My manager took credit for my idea in front of the whole team today. I smiled and said nothing. I'm so tired of shrinking myself to keep the peace.", hearts: 211, replies: 58, hearted: false },
+  ],
+  communityFilter: null,
+  journalText: '',
+  journalSaved: false,
+  chatMessages: [
+    { role: 'ai', text: "Hi love 🌸 I'm here with you. This is a completely safe, judgment-free space. What's on your heart today?" }
+  ],
+  chatInput: '',
+  chatLoading: false,
+  authEmail: '',
+  authPassword: '',
+  authName: '',
+};
+
+const communities = [
+  { id: 1, icon: '🌸', name: 'Mom Life', members: 2841, color: '#FAE0E0' },
+  { id: 2, icon: '💔', name: 'Heartbreak & Healing', members: 1923, color: '#FAE8F0' },
+  { id: 3, icon: '💼', name: 'Work Stress', members: 3102, color: '#FFF0E0' },
+  { id: 4, icon: '🌿', name: 'Anxiety', members: 4217, color: '#E8F5E0' },
+  { id: 5, icon: '💸', name: 'Financial Pressure', members: 1654, color: '#FDF0E0' },
+  { id: 6, icon: '🫂', name: 'Loneliness', members: 2098, color: '#EDE0FA' },
+];
+
+const moods = ['😔','😟','😐','🙂','😊'];
+const moodLabels = ['Heavy','Struggling','Okay','Better','Good'];
+const moodResponses = [
+  "We're here with you. You don't have to carry this alone. 🌸",
+  "It's okay to not be okay. You showed up anyway — that's strength. 💛",
+  "Some days are just okay — and that's enough. Keep going. 🌿",
+  "You're moving in the right direction. Keep going, love. ✨",
+  "Love to see it! Carry that energy with you today. 🌻"
+];
+
+const journalPrompts = [
+  "What's weighing on you that you haven't said out loud?",
+  "What would you tell a close friend going through what you're going through right now?",
+  "What's one small thing that made you feel something good this week?",
+  "What do you need more of right now — and what's one small step to get it?",
+  "Where are you being too hard on yourself?",
+];
+const todayPrompt = journalPrompts[new Date().getDay() % journalPrompts.length];
+
+// ──────────────────────────────────────────────
+//  UTILS
+// ──────────────────────────────────────────────
+function $(id) { return document.getElementById(id); }
+
+function showToast(msg, duration = 2200) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), duration);
+}
+
+function render() {
+  const app = $('app');
+  if (state.view === 'auth') {
+    app.innerHTML = renderAuth();
+  } else {
+    app.innerHTML = renderAppShell();
+  }
+  attachListeners();
+}
+
+// ──────────────────────────────────────────────
+//  AUTH
+// ──────────────────────────────────────────────
+function renderAuth() {
+  const isLogin = state.authMode === 'login';
+  return `
+  <div class="auth-screen">
+    <div class="auth-logo">She <span>Speaks</span></div>
+    <p class="auth-tagline">A safe space built for women.<br>Vent, heal, and find your circle.</p>
+    <div class="auth-card">
+      <div class="auth-title">${isLogin ? 'Welcome back 🌸' : 'Join the circle 🌸'}</div>
+      <div class="auth-sub">${isLogin ? 'Sign in to your safe space.' : 'Create your free account — no judgment here.'}</div>
+      ${!isLogin ? `<input class="input-field" id="auth-name" type="text" placeholder="Your first name" value="${state.authName}" />` : ''}
+      <input class="input-field" id="auth-email" type="email" placeholder="Email address" value="${state.authEmail}" />
+      <input class="input-field" id="auth-password" type="password" placeholder="Password" value="${state.authPassword}" />
+      <button class="btn-primary" id="auth-submit" style="margin-top:6px">
+        ${isLogin ? 'Sign in' : 'Create my account'}
+      </button>
+      <div class="divider">or</div>
+      <button class="btn-ghost" id="auth-guest" style="margin-top:0">Continue anonymously 🌿</button>
+      <div class="auth-switch">
+        ${isLogin ? "New here? <a id='auth-toggle'>Create an account</a>" : "Already have an account? <a id='auth-toggle'>Sign in</a>"}
+      </div>
+    </div>
+  </div>`;
+}
+
+// ──────────────────────────────────────────────
+//  APP SHELL
+// ──────────────────────────────────────────────
+function renderAppShell() {
+  const tabs = [
+    { id: 'home', icon: '🏠', label: 'Home' },
+    { id: 'communities', icon: '💬', label: 'Circles' },
+    { id: 'journal', icon: '📓', label: 'Journal' },
+    { id: 'chat', icon: '🤍', label: 'Support' },
+    { id: 'premium', icon: '✨', label: 'Premium' },
+  ];
+
+  let content = '';
+  if (state.tab === 'home') content = renderHome();
+  else if (state.tab === 'communities') content = renderCommunities();
+  else if (state.tab === 'journal') content = renderJournal();
+  else if (state.tab === 'chat') content = renderChat();
+  else if (state.tab === 'premium') content = renderPremium();
+
+  return `
+  <div class="header">
+    <div class="logo">She <span>Speaks</span></div>
+    <div class="header-right">
+      <button class="avatar-btn" id="btn-logout" title="Sign out">${state.user?.avatar || '🌸'}</button>
+    </div>
+  </div>
+  <div class="nav">
+    ${tabs.map(t => `<button class="nav-btn${state.tab === t.id ? ' active' : ''}" data-tab="${t.id}">${t.label}</button>`).join('')}
+  </div>
+  <div class="content">${content}</div>
+  <div class="bottom-nav">
+    ${tabs.map(t => `
+      <button class="bottom-item${state.tab === t.id ? ' active' : ''}" data-tab="${t.id}">
+        <span class="b-icon">${t.icon}</span>
+        <span class="b-label">${t.label}</span>
+      </button>`).join('')}
+  </div>
+  ${renderVentModal()}`;
+}
+
+// ──────────────────────────────────────────────
+//  HOME
+// ──────────────────────────────────────────────
+function renderHome() {
+  return `
+  <div class="card mb-4">
+    <div class="section-title" style="margin-bottom:12px">How are you feeling today?</div>
+    <div class="mood-row">
+      ${moods.map((m,i) => `
+        <button class="mood-btn${state.moodSelected === i ? ' selected' : ''}" data-mood="${i}">
+          <span class="emoji">${m}</span>
+          <span class="label">${moodLabels[i]}</span>
+        </button>`).join('')}
+    </div>
+    <div class="mood-response${state.moodSelected !== null ? ' visible' : ''}" id="mood-response">
+      ${state.moodSelected !== null ? moodResponses[state.moodSelected] : ''}
+    </div>
+  </div>
+
+  <button class="vent-banner" id="btn-vent">
+    <h3>💬 Need to let something out?</h3>
+    <p>This is a safe space. Say what's on your heart — anonymously or not. ✨</p>
+  </button>
+
+  <div class="section-title">What she's sharing</div>
+  ${state.posts.map(p => renderPostCard(p)).join('')}`;
+}
+
+function renderPostCard(p) {
+  return `
+  <div class="card" data-post-id="${p.id}">
+    <div class="post-header">
+      <div class="post-avatar">${p.avatar}</div>
+      <div>
+        <div class="post-name">${p.name}</div>
+        <div class="post-meta">${p.time}</div>
+      </div>
+      <div class="community-tag">${p.community}</div>
+    </div>
+    <p class="post-text">${p.text}</p>
+    <div class="post-actions">
+      <button class="action-btn${p.hearted ? ' hearted' : ''}" data-heart="${p.id}">
+        ${p.hearted ? '❤️' : '🤍'} ${p.hearts}
+      </button>
+      <button class="action-btn">💬 ${p.replies}</button>
+      <button class="action-btn ml-auto">🔗</button>
+    </div>
+  </div>`;
+}
+
+// ──────────────────────────────────────────────
+//  COMMUNITIES
+// ──────────────────────────────────────────────
+function renderCommunities() {
+  const filtered = state.communityFilter
+    ? state.posts.filter(p => p.community === communities.find(c=>c.id===state.communityFilter)?.name.split(' ')[0])
+    : [];
+
+  return `
+  <div class="section-title">Find your circle</div>
+  <div class="comm-grid">
+    ${communities.map(c => `
+      <div class="comm-card${state.communityFilter === c.id ? ' active' : ''}" style="background:${c.color}" data-community="${c.id}">
+        <div class="comm-icon">${c.icon}</div>
+        <div class="comm-name">${c.name}</div>
+        <div class="comm-members">${c.members.toLocaleString()} women</div>
+      </div>`).join('')}
+  </div>
+  ${state.communityFilter ? `
+    <div class="section-title">${communities.find(c=>c.id===state.communityFilter)?.icon} ${communities.find(c=>c.id===state.communityFilter)?.name}</div>
+    ${filtered.length ? filtered.map(p => renderPostCard(p)).join('') : state.posts.slice(0,2).map(p => renderPostCard(p)).join('')}
+  ` : ''}`;
+}
+
+// ──────────────────────────────────────────────
+//  JOURNAL
+// ──────────────────────────────────────────────
+function renderJournal() {
+  return `
+  <div style="text-align:center;margin-bottom:12px">
+    <span class="free-tag">🔒 Private — only you can see this</span>
+  </div>
+  <div class="card">
+    <div class="section-title">Today's prompt</div>
+    <div class="journal-prompt">"${todayPrompt}"</div>
+    <textarea id="journal-textarea" placeholder="Write freely here, no judgment...">${state.journalText}</textarea>
+    <div style="display:flex;align-items:center;margin-top:12px">
+      <button class="btn-small" id="btn-save-journal">Save entry</button>
+      <span class="saved-msg" id="journal-saved" style="display:${state.journalSaved?'inline':'none'}">✓ Saved ✨</span>
+    </div>
+  </div>
+  <div class="card mt-4" style="background:var(--petal);border-color:var(--blush)">
+    <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:600;margin-bottom:6px">🌿 Premium: Guided CBT journaling</div>
+    <div class="text-muted" style="line-height:1.5;margin-bottom:12px">Unlock therapist-designed prompts that help you identify patterns, reframe thoughts, and track your emotional growth over time.</div>
+    <button class="btn-small" data-tab="premium" style="background:var(--gold)">Explore Premium →</button>
+  </div>`;
+}
+
+// ──────────────────────────────────────────────
+//  CHAT (AI Peer Support)
+// ──────────────────────────────────────────────
+function renderChat() {
+  return `
+  <div style="text-align:center;margin-bottom:14px">
+    <span class="free-tag">🤍 AI Peer Support — always here</span>
+  </div>
+  <div class="card" style="padding-bottom:12px">
+    <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:600;margin-bottom:2px">She Listens 🌸</div>
+    <div class="text-muted" style="margin-bottom:14px;font-size:12px">A compassionate AI trained to support, not advise. Not a therapist — but always here.</div>
+    <div class="chat-box" id="chat-box">
+      ${state.chatMessages.map(m => `
+        <div class="chat-msg ${m.role}">${m.text}</div>
+      `).join('')}
+      ${state.chatLoading ? `
+        <div class="typing-indicator">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>` : ''}
+    </div>
+    <div class="chat-input-row">
+      <textarea class="chat-input" id="chat-input" placeholder="Share what's on your mind…" rows="1">${state.chatInput}</textarea>
+      <button class="send-btn" id="btn-send-chat" ${state.chatLoading ? 'disabled' : ''}>➤</button>
+    </div>
+  </div>
+  <div class="card mt-4" style="background:var(--petal)">
+    <div style="font-size:12px;color:var(--muted);text-align:center;line-height:1.6">
+      💛 She Listens is an AI — not a crisis line.<br>
+      If you're in crisis, please reach out to the<br>
+      <strong>988 Suicide & Crisis Lifeline: call or text 988</strong>
+    </div>
+  </div>`;
+}
+
+// ──────────────────────────────────────────────
+//  PREMIUM
+// ──────────────────────────────────────────────
+function renderPremium() {
+  const features = [
+    { icon: '💌', title: '1:1 Peer Support Chat', sub: 'Connect with a trained listener, anytime' },
+    { icon: '🧠', title: 'CBT Journaling Program', sub: 'Therapist-designed, self-paced exercises' },
+    { icon: '🫂', title: 'Private Support Circles', sub: 'Small groups of 6–8 women, weekly sessions' },
+    { icon: '🎙️', title: 'Recorded Workshops', sub: 'Healing, boundaries, confidence & more' },
+    { icon: '🚫', title: 'No Ads, Ever', sub: 'This space stays sacred' },
+  ];
+  const freeFeatures = ['Anonymous venting & community feed','Mood check-ins','Community circles','AI peer support chat','Private journaling'];
+
+  return `
+  <div class="premium-card">
+    <div class="premium-title">She Speaks Premium ✨</div>
+    <div class="premium-sub">Because you deserve support that goes deeper — without the $200/hour price tag.</div>
+    ${features.map(f => `
+      <div class="feature-row">
+        <span class="feature-icon">${f.icon}</span>
+        <div>
+          <div class="feature-title">${f.title}</div>
+          <div class="feature-sub">${f.sub}</div>
+        </div>
+      </div>`).join('')}
+    <button class="btn-gold" id="btn-subscribe">Start Free 7-Day Trial — $9.99/mo</button>
+  </div>
+  <span class="free-tag">🌸 Always free</span>
+  <div class="card">
+    <div style="font-weight:600;margin-bottom:10px">What stays free, forever</div>
+    ${freeFeatures.map(f => `<div class="text-muted" style="margin-bottom:7px">✓ ${f}</div>`).join('')}
+  </div>`;
+}
+
+// ──────────────────────────────────────────────
+//  VENT MODAL
+// ──────────────────────────────────────────────
+function renderVentModal() {
+  return `
+  <div class="modal-overlay${state.ventOpen ? ' open' : ''}" id="vent-overlay">
+    <div class="modal-sheet" id="vent-sheet">
+      <div class="modal-title">Let it out 🌸</div>
+      <div class="modal-sub">This is your space. No judgment, only love here.</div>
+      <textarea id="vent-textarea" placeholder="Say what's on your heart...">${state.ventText}</textarea>
+      <div class="toggle-row">
+        <button class="toggle${state.ventAnon ? ' on' : ''}" id="btn-toggle-anon">
+          <div class="toggle-dot"></div>
+        </button>
+        <span class="toggle-label">${state.ventAnon ? '🌿 Posting anonymously' : '🌸 Posting as yourself'}</span>
+      </div>
+      <button class="btn-primary" id="btn-submit-vent">Share with the circle</button>
+      <button class="btn-ghost" id="btn-close-vent">Never mind</button>
+    </div>
+  </div>`;
+}
+
+// ──────────────────────────────────────────────
+//  AI CHAT
+// ──────────────────────────────────────────────
+async function sendChat() {
+  const input = state.chatInput.trim();
+  if (!input || state.chatLoading) return;
+
+  state.chatMessages.push({ role: 'user', text: input });
+  state.chatInput = '';
+  state.chatLoading = true;
+  render();
+  scrollChatToBottom();
+
+  // Build messages for API
+  const messages = state.chatMessages
+    .filter(m => m.role !== 'ai' || state.chatMessages.indexOf(m) > 0)
+    .map(m => ({
+      role: m.role === 'ai' ? 'assistant' : 'user',
+      content: m.text
+    }));
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        system: `You are "She Listens" — a warm, compassionate AI peer support companion on She Speaks, an app for women to vent and heal. You are NOT a therapist and never claim to be.
+
+Your role:
+- Listen deeply and reflect feelings back with warmth
+- Validate without toxic positivity
+- Ask one gentle follow-up question to help them go deeper
+- Never give unsolicited advice unless they ask
+- Use gentle, human language — no clinical terms
+- Keep responses concise (2-4 sentences usually) — this is a chat, not an essay
+- Occasionally use a single emoji where it feels natural and warm (🌸 💛 🌿)
+- If someone seems in crisis, gently mention the 988 Lifeline
+
+You speak like a wise, caring older sister who has been through things.`,
+        messages
+      })
+    });
+
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || "I'm here with you. Can you tell me more? 🌸";
+    state.chatMessages.push({ role: 'ai', text: reply });
+  } catch (e) {
+    state.chatMessages.push({ role: 'ai', text: "I'm still here 🌸 — seems like something went quiet on my end. Can you try sending that again?" });
+  }
+
+  state.chatLoading = false;
+  render();
+  scrollChatToBottom();
+}
+
+function scrollChatToBottom() {
+  setTimeout(() => {
+    const box = $('chat-box');
+    if (box) box.scrollTop = box.scrollHeight;
+  }, 50);
+}
+
+// ──────────────────────────────────────────────
+//  LISTENERS
+// ──────────────────────────────────────────────
+function attachListeners() {
+  // AUTH
+  const authSubmit = $('auth-submit');
+  if (authSubmit) {
+    authSubmit.addEventListener('click', () => {
+      const email = $('auth-email')?.value.trim();
+      const password = $('auth-password')?.value.trim();
+      const name = $('auth-name')?.value.trim();
+      if (!email || !password) { showToast('Please fill in all fields'); return; }
+      if (!email.includes('@')) { showToast('Please enter a valid email'); return; }
+      if (password.length < 6) { showToast('Password must be at least 6 characters'); return; }
+      state.user = { name: name || email.split('@')[0], email, avatar: '🌸' };
+      state.view = 'app';
+      showToast(`Welcome${name ? ', ' + name : ''} 🌸`);
+      render();
+    });
+  }
+
+  const authGuest = $('auth-guest');
+  if (authGuest) {
+    authGuest.addEventListener('click', () => {
+      state.user = { name: 'Anonymous', email: null, avatar: '🌿' };
+      state.view = 'app';
+      render();
+    });
+  }
+
+  const authToggle = $('auth-toggle');
+  if (authToggle) {
+    authToggle.addEventListener('click', () => {
+      state.authMode = state.authMode === 'login' ? 'signup' : 'login';
+      render();
+    });
+  }
+
+  // EMAIL/PASSWORD inputs
+  ['auth-email','auth-password','auth-name'].forEach(id => {
+    const el = $(id);
+    if (el) el.addEventListener('input', e => {
+      if (id === 'auth-email') state.authEmail = e.target.value;
+      else if (id === 'auth-password') state.authPassword = e.target.value;
+      else if (id === 'auth-name') state.authName = e.target.value;
+    });
+  });
+
+  // LOGOUT
+  const logoutBtn = $('btn-logout');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', () => {
+      state.view = 'auth';
+      state.user = null;
+      render();
+    });
+  }
+
+  // TABS
+  document.querySelectorAll('[data-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.tab = btn.dataset.tab;
+      render();
+    });
+  });
+
+  // MOOD
+  document.querySelectorAll('[data-mood]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.moodSelected = parseInt(btn.dataset.mood);
+      render();
+    });
+  });
+
+  // HEARTS
+  document.querySelectorAll('[data-heart]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = parseInt(btn.dataset.heart);
+      state.posts = state.posts.map(p =>
+        p.id === id ? { ...p, hearted: !p.hearted, hearts: p.hearted ? p.hearts - 1 : p.hearts + 1 } : p
+      );
+      render();
+    });
+  });
+
+  // VENT
+  const ventBtn = $('btn-vent');
+  if (ventBtn) ventBtn.addEventListener('click', () => { state.ventOpen = true; render(); });
+
+  const ventOverlay = $('vent-overlay');
+  if (ventOverlay) ventOverlay.addEventListener('click', e => {
+    if (e.target === ventOverlay) { state.ventOpen = false; render(); }
+  });
+
+  const closeVent = $('btn-close-vent');
+  if (closeVent) closeVent.addEventListener('click', () => { state.ventOpen = false; render(); });
+
+  const ventTextarea = $('vent-textarea');
+  if (ventTextarea) ventTextarea.addEventListener('input', e => { state.ventText = e.target.value; });
+
+  const toggleAnon = $('btn-toggle-anon');
+  if (toggleAnon) toggleAnon.addEventListener('click', () => { state.ventAnon = !state.ventAnon; render(); });
+
+  const submitVent = $('btn-submit-vent');
+  if (submitVent) submitVent.addEventListener('click', () => {
+    if (!state.ventText.trim()) { showToast('Say something, we\'re listening 💛'); return; }
+    const flowers = ['🌺','🌷','🌸','🌼','🌻','🥀'];
+    const names = ['Wildflower','Sunbeam','Moonrise','Blossom','Raindrop','Starlight'];
+    const newPost = {
+      id: Date.now(),
+      anon: state.ventAnon,
+      name: state.ventAnon ? `Anonymous ${names[Math.floor(Math.random()*names.length)]}` : (state.user?.name || 'You'),
+      avatar: flowers[Math.floor(Math.random()*flowers.length)],
+      community: 'General',
+      time: 'Just now',
+      text: state.ventText,
+      hearts: 0,
+      replies: 0,
+      hearted: false,
+    };
+    state.posts = [newPost, ...state.posts];
+    state.ventText = '';
+    state.ventOpen = false;
+    state.tab = 'home';
+    showToast('Your words are out. We\'re here 🌸');
+    render();
+  });
+
+  // COMMUNITIES
+  document.querySelectorAll('[data-community]').forEach(card => {
+    card.addEventListener('click', () => {
+      const id = parseInt(card.dataset.community);
+      state.communityFilter = state.communityFilter === id ? null : id;
+      render();
+    });
+  });
+
+  // JOURNAL
+  const journalTextarea = $('journal-textarea');
+  if (journalTextarea) journalTextarea.addEventListener('input', e => { state.journalText = e.target.value; });
+
+  const saveJournalBtn = $('btn-save-journal');
+  if (saveJournalBtn) saveJournalBtn.addEventListener('click', () => {
+    state.journalSaved = true;
+    showToast('Entry saved 🌸');
+    render();
+    setTimeout(() => { state.journalSaved = false; }, 2500);
+  });
+
+  // CHAT
+  const chatInput = $('chat-input');
+  if (chatInput) {
+    chatInput.addEventListener('input', e => {
+      state.chatInput = e.target.value;
+      e.target.style.height = 'auto';
+      e.target.style.height = Math.min(e.target.scrollHeight, 100) + 'px';
+    });
+    chatInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
+    });
+    scrollChatToBottom();
+  }
+
+  const sendChatBtn = $('btn-send-chat');
+  if (sendChatBtn) sendChatBtn.addEventListener('click', sendChat);
+
+  // PREMIUM
+  const subscribeBtn = $('btn-subscribe');
+  if (subscribeBtn) subscribeBtn.addEventListener('click', () => {
+    showToast('Stripe payment coming soon! 💛', 3000);
+  });
+}
+
+// ──────────────────────────────────────────────
+//  INIT
+// ──────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
